@@ -51,6 +51,9 @@ app.use("/api/v1/stalls", stallRouter);
 app.use("/auth", authRouter);
 app.use("/stalls", stallRouter);
 
+import { auditRouter } from "./routes/auditRouter.ts";
+app.use("/api/v1/audit-logs", auditRouter);
+
 // 404 untuk rute yang tidak dikenal, lalu error handling terpusat
 app.use(notFoundHandler);
 app.use(errorHandler);
