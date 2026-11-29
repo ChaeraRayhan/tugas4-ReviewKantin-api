@@ -1,0 +1,14 @@
+USE review_kantin;
+GO
+
+CREATE OR ALTER TRIGGER dbo.TR_AUDIT_LOGS_AppendOnly
+ON dbo.AUDIT_LOGS
+INSTEAD OF UPDATE, DELETE
+AS
+BEGIN
+  THROW 50010, 'AUDIT_LOGS bersifat append-only.', 1;
+END;
+GO
+
+DENY UPDATE, DELETE ON dbo.AUDIT_LOGS TO praktikum_user;
+GO
